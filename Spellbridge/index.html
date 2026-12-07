@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111522">
+    <meta name="description" content="Spellbridge — a world between two shores.">
+    <title>Spellbridge</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <main class="game-shell" aria-label="Spellbridge game">
+      <header class="game-header">
+        <p class="eyebrow">A SPELLCRAFTING ADVENTURE</p>
+        <h1>Spell<span>bridge</span></h1>
+      </header>
+
+      <section class="game-frame" aria-label="Game canvas">
+        <canvas
+          id="game-canvas"
+          width="960"
+          height="540"
+          aria-label="Spellbridge game scene"
+        ></canvas>
+        <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+          <span class="loading-mark" aria-hidden="true"></span>
+          <p>Waking the old magic...</p>
+        </div>
+      </section>
+
+      <p id="game-status" class="game-status" aria-live="polite">Preparing the world</p>
+    </main>
+  </body>
+</html>

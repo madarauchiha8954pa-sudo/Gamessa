@@ -90,7 +90,7 @@ export class Game {
 
   render() {
     if (this.renderer) {
-      this.renderer.render(this.fps);
+      this.renderer.render(this.fps, this.elapsedTime);
     }
   }
 

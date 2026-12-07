@@ -1,16 +1,13 @@
-export const GAME_WIDTH = 960;
-export const GAME_HEIGHT = 540;
+import { Environment } from "./environment.js";
+import { GAME_HEIGHT, GAME_WIDTH } from "./constants.js";
 
-const STARS = [
-  98, 91, 1.5, 191, 157, 1, 298, 77, 1.3, 403, 132, 1,
-  546, 86, 1.6, 663, 151, 1, 781, 79, 1.2, 875, 126, 1.5,
-  730, 226, 0.9, 246, 232, 0.8, 462, 205, 0.8,
-];
+export { GAME_HEIGHT, GAME_WIDTH };
 
 export class Renderer {
   constructor(canvas, context) {
     this.canvas = canvas;
     this.context = context;
+    this.environment = null;
     this.resizeObserver = null;
     this.scale = 1;
     this.offsetX = 0;
@@ -18,18 +15,10 @@ export class Renderer {
     this.lastFps = -1;
     this.fpsLabel = "";
     this.handleResize = this.resize.bind(this);
-
-    this.skyGradient = context.createLinearGradient(0, 0, 0, GAME_HEIGHT);
-    this.skyGradient.addColorStop(0, "#171b31");
-    this.skyGradient.addColorStop(0.7, "#272542");
-    this.skyGradient.addColorStop(1, "#40334c");
-
-    this.shoreGradient = context.createLinearGradient(0, 340, 0, GAME_HEIGHT);
-    this.shoreGradient.addColorStop(0, "#514568");
-    this.shoreGradient.addColorStop(1, "#29283d");
   }
 
   initialize() {
+    this.environment = new Environment();
     this.resize();
     window.addEventListener("resize", this.handleResize);
 
@@ -83,61 +72,9 @@ export class Renderer {
     return result;
   }
 
-  render(fps = 0) {
-    const context = this.context;
-    context.fillStyle = this.skyGradient;
-    context.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
-
-    this.drawStars();
-    this.drawShorelines();
-    this.drawTitle();
+  render(fps = 0, elapsedTime = 0) {
+    this.environment.render(this.context, elapsedTime);
     this.drawFps(fps);
-  }
-
-  drawStars() {
-    const context = this.context;
-    context.fillStyle = "rgb(238 224 255 / 76%)";
-
-    for (let index = 0; index < STARS.length; index += 3) {
-      this.context.beginPath();
-      context.arc(STARS[index], STARS[index + 1], STARS[index + 2], 0, Math.PI * 2);
-      context.fill();
-    }
-  }
-
-  drawShorelines() {
-    const context = this.context;
-    context.fillStyle = this.shoreGradient;
-    context.beginPath();
-    context.moveTo(0, 352);
-    context.lineTo(120, 330);
-    context.lineTo(235, 353);
-    context.lineTo(325, 347);
-    context.lineTo(390, GAME_HEIGHT);
-    context.lineTo(0, GAME_HEIGHT);
-    context.fill();
-
-    context.beginPath();
-    context.moveTo(650, GAME_HEIGHT);
-    context.lineTo(710, 350);
-    context.lineTo(795, 339);
-    context.lineTo(875, 360);
-    context.lineTo(GAME_WIDTH, 340);
-    context.lineTo(GAME_WIDTH, GAME_HEIGHT);
-    context.fill();
-  }
-
-  drawTitle() {
-    const context = this.context;
-    context.textAlign = "center";
-    context.fillStyle = "#f3f0e9";
-    context.font = "600 34px Segoe UI, system-ui, sans-serif";
-    context.fillText("A world between two shores", GAME_WIDTH / 2, 279);
-    context.fillStyle = "#c1b4e2";
-    context.font = "500 13px Segoe UI, system-ui, sans-serif";
-    context.letterSpacing = "3px";
-    context.fillText("THE MAGIC IS ALMOST READY", GAME_WIDTH / 2, 307);
-    context.letterSpacing = "normal";
   }
 
   drawFps(fps) {
